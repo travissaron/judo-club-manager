@@ -233,7 +233,7 @@ $sessionOptions = [
         <form method="post" action="<?= e(url('/kiosk')) ?>" class="stack" style="gap:8px;">
           <?= csrf_field() ?>
           <input type="hidden" name="action" value="exit_kiosk">
-          <input type="password" name="exit_pin" required placeholder="Global or Sensei PIN" class="input-text">
+          <input type="password" name="exit_pin" required placeholder="Global or <?= e(term('instructor')) ?> PIN" class="input-text">
           <button type="submit" class="btn-sm primary">🔓 Unlock / Exit Kiosk</button>
         </form>
       </div>

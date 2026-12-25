@@ -5,7 +5,7 @@ $katori = $historical['katori_shinto_ryu'];
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Historical Forms (古流武術)
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Historical Forms (古流武術)
 </div>
 
 <div class="mod-head">

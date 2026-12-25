@@ -12,10 +12,10 @@ $qSuffix = $isOther ? '?user_id=' . (int)$targetUser['id'] : '';
 
 <div class="crumbs">
   <?php if ($isOther): ?>
-    <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+    <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
     <a href="<?= e(url('/admin/student/' . $targetUser['id'])) ?>"><?= e($targetUser['name']) ?></a> &nbsp;/&nbsp; Current Techniques
   <?php else: ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Current Techniques Working On
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Current Techniques Working On
   <?php endif; ?>
 </div>
 

@@ -7,8 +7,8 @@
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp;
-  <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp;
+  <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
   Club &amp; Whitelabel Settings
 </div>
 
@@ -22,7 +22,7 @@
 </div>
 
 <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
-  <a href="<?= e(url('/admin')) ?>" class="btn">&larr; Back to Sensei Portal</a>
+  <a href="<?= e(url('/admin')) ?>" class="btn">&larr; Back to <?= e(term('nav_instructor_portal')) ?></a>
   <a href="<?= e(url('/')) ?>" class="btn">View Dashboard</a>
   <a href="<?= e(url('/certificate')) ?>" class="btn">Preview Certificate Slip</a>
 </div>
@@ -207,15 +207,83 @@
       <input type="text" name="footer_note" value="<?= e($settings['footer_note']) ?>" class="input-text">
     </label>
 
+  </div>
+
+  <!-- 4. Terminology, Menu Labels & Language -->
+  <div class="panel">
+    <h2 style="margin-top:0;">4. Terminology, Menu Labels &amp; Language</h2>
+    <p class="small muted">Customise venue, instructor, floor, and menu labels to match your club or federation, or select a language pack.</p>
+
+    <div class="cert-field-row">
+      <label>
+        Language / Locale
+        <select name="portal_locale" class="select-box">
+          <?php foreach (portal_supported_locales() as $locCode => $locLabel): ?>
+            <option value="<?= e($locCode) ?>" <?= (($settings['portal_locale'] ?? 'en') === $locCode) ? 'selected' : '' ?>><?= e($locLabel) ?> (<?= e($locCode) ?>)</option>
+          <?php endforeach; ?>
+        </select>
+      </label>
+      <label>
+        Venue Term (e.g. Academy, Gym, Dojo, Dojang, Club)
+        <input type="text" name="term_venue" value="<?= e($settings['term_venue'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Training Surface (e.g. mats, tatami, dojang floor)
+        <input type="text" name="term_floor" value="<?= e($settings['term_floor'] ?? '') ?>" class="input-text">
+      </label>
+    </div>
+
+    <div class="cert-field-row">
+      <label>
+        Instructor Title (Singular: e.g. Coach, Sensei, Sabumnim)
+        <input type="text" name="term_instructor" value="<?= e($settings['term_instructor'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Instructor Title (Plural: e.g. Coaches, Senseis, Sabumnim)
+        <input type="text" name="term_instructors" value="<?= e($settings['term_instructors'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Member Term (Singular: e.g. Grappler, Judoka, Student, Fighter)
+        <input type="text" name="term_member" value="<?= e($settings['term_member'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Member Term (Plural)
+        <input type="text" name="term_members" value="<?= e($settings['term_members'] ?? '') ?>" class="input-text">
+      </label>
+    </div>
+
+    <div class="cert-field-row">
+      <label>
+        Menu: Curriculum / Syllabus
+        <input type="text" name="nav_curriculum" value="<?= e($settings['nav_curriculum'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Menu: Club Dropdown (supports {venue})
+        <input type="text" name="nav_club_menu" value="<?= e($settings['nav_club_menu'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Menu: Store (supports {venue})
+        <input type="text" name="nav_store" value="<?= e($settings['nav_store'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Menu: Kiosk (supports {venue})
+        <input type="text" name="nav_kiosk" value="<?= e($settings['nav_kiosk'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Menu: Instructor Portal (supports {instructor})
+        <input type="text" name="nav_instructor_portal" value="<?= e($settings['nav_instructor_portal'] ?? '') ?>" class="input-text">
+      </label>
+    </div>
+
     <div style="margin-top:16px;">
       <button type="submit" class="btn primary" style="padding:11px 22px; font-size:15px;">💾 Save Club Settings</button>
     </div>
   </div>
 </form>
 
-<!-- 4. Backups & Software Updates -->
+<!-- 5. Backups & Software Updates -->
 <div class="panel">
-  <h2 style="margin-top:0;">4. System Status, Backups &amp; Updates</h2>
+  <h2 style="margin-top:0;">5. System Status, Backups &amp; Updates</h2>
   <div class="cert-field-row">
     <div class="cert-field">
       <label>Installed Version</label>

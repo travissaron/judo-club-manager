@@ -6,7 +6,7 @@ $kyushoData = $atemiWaza['kyusho'] ?? [];
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Additional Waza (連絡技 · 返し技 · 移行 · 当て身技 · 活法)
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Additional Waza (連絡技 · 返し技 · 移行 · 当て身技 · 活法)
 </div>
 
 <div class="mod-head">

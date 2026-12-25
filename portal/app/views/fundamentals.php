@@ -118,7 +118,7 @@ $topics = [
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Fundamentals (基本)
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Fundamentals (基本)
 </div>
 
 <div class="mod-head">

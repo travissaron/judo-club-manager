@@ -8,7 +8,7 @@ $isSensei = user_is_sensei($user);
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Events Manager
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Events Manager
 </div>
 
 <div class="mod-head">

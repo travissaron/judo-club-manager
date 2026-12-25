@@ -90,7 +90,7 @@ $searched = ($code !== null && $code !== '');
           </div>
           <div class="cert-field">
             <label>Certifying Examiner</label>
-            <div class="val bold"><?= e($record['examiner_name'] ?? $record['sensei_name'] ?? 'Head Sensei') ?></div>
+            <div class="val bold"><?= e($record['examiner_name'] ?? $record['sensei_name'] ?? 'Head ' . term('instructor')) ?></div>
             <?php if (!empty($record['sensei_credentials'])): ?>
               <div class="small muted"><?= e($record['sensei_credentials']) ?></div>
             <?php endif; ?>

@@ -28,7 +28,7 @@ foreach ($kataDescs as $ktd) $totalKataDescs += count($ktd['techniques'] ?? []);
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Adaptive Judo &amp; Accessibility
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Adaptive Judo &amp; Accessibility
 </div>
 
 <div class="mod-head">

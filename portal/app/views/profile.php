@@ -15,7 +15,7 @@ $weightClasses = judo_weight_classes();
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; My Profile &amp; Credentials
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; My Profile &amp; Credentials
 </div>
 
 <div class="mod-head">

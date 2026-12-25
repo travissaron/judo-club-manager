@@ -11,7 +11,7 @@ $biraki2026 = [
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Kata (Formal Forms)
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Kata (Formal Forms)
 </div>
 
 <div class="mod-head">

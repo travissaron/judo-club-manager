@@ -3,7 +3,7 @@
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Sensei &amp; Admin Portal
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Sensei &amp; Admin Portal
 </div>
 
 <div class="mod-head">

@@ -3,7 +3,7 @@
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp; Invite Member or Sensei
+  <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp; Invite Member or Sensei
 </div>
 
 <div class="mod-head">
@@ -45,7 +45,7 @@
           User Profile Type
           <select name="role" id="invite-role" class="select-box">
             <option value="member">Member (Student / Judoka)</option>
-            <option value="sensei">Sensei (Coach / Trainer / Assessor)</option>
+            <option value="sensei"><?= e(term('instructor')) ?> (Coach / Trainer / Assessor)</option>
             <?php if (user_is_admin($user)): ?>
               <option value="admin">Admin (Full Administrator)</option>
             <?php endif; ?>

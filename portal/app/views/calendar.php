@@ -13,7 +13,7 @@ foreach ($classes as $c) {
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Dojo Calendar
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Dojo Calendar
 </div>
 
 <div class="mod-head">

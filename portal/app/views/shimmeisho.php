@@ -14,7 +14,7 @@ function time_to_sec(string $t): int {
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Shimmeisho-no-Waza (新名称の技)
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Shimmeisho-no-Waza (新名称の技)
 </div>
 
 <div class="mod-head">
