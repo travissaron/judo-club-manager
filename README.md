@@ -176,3 +176,22 @@ For Australian clubs, the portal is designed to complement—without replacing�
 - **Membership & Insurance:** Official national registrations and grading submissions continue through **revolutioniseSPORT (RevSport)**; clubs can track member records, grading readiness, and JA/IJF credential flags in the portal.
 - **Tournaments:** Competition bouts and shiai points from **Smoothcomp** and **JudoManager** events can be logged in the portal's Fight Record.
 - **Coaching & Integrity (CAF 2.0):** Coaches can record **Australian Sport Learning Centre**, **Sport Integrity Australia (SIA Edge)**, and **WWCC** certificates with awarded dates, renewal dates, `JA/IJF Required` flags, and PDF/image attachments.
+
+---
+
+## 6. Exporting & Importing Data (Governing Body / Federation Sync)
+
+All dojo records are stored in a standard SQLite database (`portal/data/judo.sqlite`). You can export or import CSVs directly using the `sqlite3` CLI (or download a full database snapshot from **Sensei Portal → ⚙️ Club Settings & Updates**):
+
+```bash
+# 1. Always back up first
+sqlite3 portal/data/judo.sqlite ".backup 'backups/pre-sync.sqlite'"
+
+# 2. Export members, grading certifications, or fight records to CSV
+sqlite3 -header -csv portal/data/judo.sqlite "SELECT id, name, email, belt_rank, created_at FROM users;" > members.csv
+sqlite3 -header -csv portal/data/judo.sqlite "SELECT * FROM grade_certifications;" > gradings.csv
+sqlite3 -header -csv portal/data/judo.sqlite "SELECT * FROM fight_records;" > fights.csv
+
+# 3. Import a governing-body CSV (e.g. RevSport / Smoothcomp) into a staging table
+sqlite3 portal/data/judo.sqlite ".mode csv" ".import federation_roster.csv staging_federation"
+```

@@ -35,7 +35,7 @@ function render(string $view, array $vars = []): void {
 
   <header class="topbar <?= $currentUser ? 'has-subnav' : '' ?>" role="banner">
     <div class="topbar-brand">
-      <a class="wordmark" href="<?= e(url('/')) ?>">
+      <a class="wordmark" href="<?= e($currentUser ? url('/') : (rtrim(dirname(BASE_PATH), '/') . '/')) ?>">
         <span class="kanji-mark" aria-hidden="true"><?= e(club_setting('club_kanji', '柔道場')) ?></span>
         <span><?= e(club_setting('club_wordmark_main', 'Judo')) ?><span class="dot">.</span><span class="sub"><?= e(club_setting('club_wordmark_sub', 'Club')) ?></span></span>
       </a>
