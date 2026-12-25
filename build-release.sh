@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # build-release.sh — Generates a clean Judo Club Manager (Whitelabel) release zip
-# excluding sensitive files, local databases, .env files, backups, and user uploads.
+# excluding sensitive files, local databases, .env files, dev seeders, backups, and user uploads.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -38,6 +38,7 @@ rsync -a \
   --exclude='portal/videos/' \
   --exclude='portal/posters/' \
   --exclude='backups/' \
+  --exclude='seed-dev.php' \
   --exclude='*.bak.json' \
   --exclude='security/' \
   --exclude='audit/' \

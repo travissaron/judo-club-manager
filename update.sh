@@ -14,7 +14,6 @@ fi
 
 echo "🥋 Judo Club Manager Updater (current version: v$OLD_VER)"
 
-# 1. Backup SQLite database if it exists
 DB_FILE="$ROOT_DIR/portal/data/judo.sqlite"
 BACKUP_DIR="$ROOT_DIR/backups"
 mkdir -p "$BACKUP_DIR"
@@ -32,7 +31,6 @@ else
   echo "ℹ️  No existing database found at portal/data/judo.sqlite (skipping backup)."
 fi
 
-# 2. Update via Git or Release ZIP argument
 if [[ "${1:-}" != "" && -f "${1:-}" ]]; then
   ZIP_PATH="$1"
   echo "📦 Applying release archive: $ZIP_PATH"
@@ -40,7 +38,6 @@ if [[ "${1:-}" != "" && -f "${1:-}" ]]; then
   trap 'rm -rf "$TMP_DIR"' EXIT
   unzip -q "$ZIP_PATH" -d "$TMP_DIR"
   SRC_DIR="$TMP_DIR"
-  # Handle single top-level folder inside zip
   SUBDIRS=("$TMP_DIR"/*)
   if [[ ${#SUBDIRS[@]} -eq 1 && -d "${SUBDIRS[0]}" ]]; then
     SRC_DIR="${SUBDIRS[0]}"
@@ -65,12 +62,10 @@ else
   exit 1
 fi
 
-# 3. Verify PHP syntax across all PHP files
 echo "🔍 Verifying PHP syntax..."
 find "$ROOT_DIR" -name "*.php" -not -path "*/backups/*" -print0 | xargs -0 -n1 php -l >/dev/null
 echo "✅ All PHP files passed syntax check."
 
-# 4. Trigger database migrations on next request (or via CLI)
 NEW_VER="unknown"
 if [[ -f "$ROOT_DIR/VERSION" ]]; then
   NEW_VER="$(cat "$ROOT_DIR/VERSION" | tr -d '[:space:]')"
